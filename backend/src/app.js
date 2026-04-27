@@ -1,13 +1,17 @@
 import express from "express";
+import cors from "cors";
 
 const app = express();
 
 //routes import
-import router from "./routes/user.route.js";
+import userRouter from "./routes/user.route.js";
+import postRouter from "./routes/post.route.js";
 
 //routes declaration
+app.use(cors());
 app.use(express.json()); // middleware to parse JSON bodies
-app.use("/api/users", router);
+app.use("/api/users", userRouter);
+app.use("/api/posts", postRouter);
 
 // example route: http://localhost:4000/api/users/register
 
