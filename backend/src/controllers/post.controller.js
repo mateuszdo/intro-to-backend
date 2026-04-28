@@ -2,10 +2,10 @@ import Post from "../models/post.model.js";
 
 export const createPost = async (req, res) => {
   try {
-    const { name, description, age } = req.body;
+    const { title, content, author } = req.body;
 
     //basic validation
-    if (!name || !description || !age) {
+    if (!title || !content || !author) {
       return res
         .status(400)
         .json({ message: "Please provide all required fields" });
@@ -13,9 +13,9 @@ export const createPost = async (req, res) => {
 
     //create new post
     const newPost = new Post({
-      name,
-      description,
-      age,
+      title,
+      content,
+      author: author,
     });
     await newPost.save();
 
@@ -23,9 +23,9 @@ export const createPost = async (req, res) => {
       message: "Post created successfully",
       post: {
         id: newPost._id,
-        name: newPost.name,
-        description: newPost.description,
-        age: newPost.age,
+        title: newPost.title,
+        content: newPost.content,
+        author: newPost.author,
       },
     });
   } catch (error) {
@@ -38,14 +38,14 @@ export const createPost = async (req, res) => {
 // retrieve all posts
 export const getPosts = async (req, res) => {
   try {
-    const posts = await Post.find();
+    const posts = await Post.find().populate("author", "userName email");
     res.status(200).json({
       message: "Posts succesfully retrieved",
       posts: posts.map((post) => ({
         id: post._id,
-        name: post.name,
-        description: post.description,
-        age: post.age,
+        title: post.title,
+        content: post.content,
+        author: post.author?.userName ?? "Unknown",
       })),
     });
   } catch (error) {

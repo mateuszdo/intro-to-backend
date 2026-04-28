@@ -1,44 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard — Intro to Backend</title>
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <div class="dashboard">
-    <header>
-      <h1>Dashboard</h1>
-      <button id="logout-btn" class="btn btn-danger" data-label="Logout">Logout</button>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Intro to Backend</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <header>
+        <h1>Dashboard</h1>
+        <button id="logout-btn" class="btn btn-danger" data-label="Logout">
+          Logout
+        </button>
+      </header>
 
-    <div class="user-card">
-      <div class="avatar" id="avatar-letter">?</div>
-      <h2 id="user-name">Loading…</h2>
-      <span class="email-badge" id="user-email"></span>
+      <div class="user-card">
+        <div class="avatar" id="avatar-letter">?</div>
+        <h2 id="user-name">Loading…</h2>
+        <span class="email-badge" id="user-email"></span>
 
-      <div class="info-grid">
-        <div class="info-box">
-          <div class="label">Username</div>
-          <div class="value" id="info-username">—</div>
-        </div>
-        <div class="info-box">
-          <div class="label">Email</div>
-          <div class="value" id="info-email">—</div>
-        </div>
-        <div class="info-box">
-          <div class="label">User ID</div>
-          <div class="value" id="info-id" style="font-size:0.75rem; word-break:break-all;">—</div>
-        </div>
-        <div class="info-box">
-          <div class="label">Joined</div>
-          <div class="value" id="info-joined">—</div>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="label">Username</div>
+            <div class="value" id="info-username">—</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Email</div>
+            <div class="value" id="info-email">—</div>
+          </div>
+          <div class="info-box">
+            <div class="label">User ID</div>
+            <div
+              class="value"
+              id="info-id"
+              style="font-size: 0.75rem; word-break: break-all"
+            >
+              —
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="label">Joined</div>
+            <div class="value" id="info-joined">—</div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <script type="module" src="js/dashboard.js"></script>
-</body>
+      <!-- ── Posts section ── -->
+      <div class="posts-section">
+        <!-- Create / Edit form -->
+        <div class="post-form-card">
+          <h3 id="form-title">New post</h3>
+          <form id="post-form">
+            <div class="form-group">
+              <label for="post-title">Title</label>
+              <input
+                type="text"
+                id="post-title"
+                placeholder="Incredible Madeira"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="post-content">Content</label>
+              <textarea
+                id="post-content"
+                placeholder="Write something…"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <button
+                type="submit"
+                id="post-submit-btn"
+                class="btn btn-primary"
+                data-label="Add post"
+              >
+                Add post
+              </button>
+              <button
+                type="button"
+                id="cancel-edit-btn"
+                class="btn btn-cancel"
+                style="display: none"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+          <div id="post-form-message" class="message"></div>
+        </div>
+
+        <!-- Posts list -->
+        <h2 class="section-title">Posts</h2>
+        <div id="posts-message" class="message"></div>
+        <div id="posts-list"></div>
+      </div>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/posts.js"></script>
+  </body>
 </html>

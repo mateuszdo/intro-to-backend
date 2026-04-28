@@ -2,23 +2,22 @@ import mongoose, { Schema } from "mongoose";
 
 const postSchema = new Schema(
   {
-    name: {
+    title: {
       type: String,
       required: true,
       trim: true,
     },
-    description: {
+    content: {
       type: String,
       required: true,
       trim: true,
       minLength: 1,
       maxLength: 500,
     },
-    age: {
-      type: Number,
+    author: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
       required: true,
-      min: 1,
-      max: 150,
     },
   },
   { timestamps: true },

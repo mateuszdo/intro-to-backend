@@ -1,13 +1,15 @@
 /* ── Reset & base ── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: #0f172a;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #121212;
   color: #e2e8f0;
   min-height: 100vh;
   display: flex;
@@ -17,8 +19,8 @@ body {
 
 /* ── Card (shared by login & register) ── */
 .card {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #1e1e1e;
+  border: 1px solid #2e2e2e;
   border-radius: 12px;
   padding: 2.5rem 2rem;
   width: 100%;
@@ -54,8 +56,8 @@ label {
 input {
   width: 100%;
   padding: 0.65rem 0.9rem;
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: #0a0a0a;
+  border: 1px solid #2e2e2e;
   border-radius: 8px;
   color: #f1f5f9;
   font-size: 0.95rem;
@@ -77,24 +79,35 @@ input:focus {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
+  transition:
+    opacity 0.2s,
+    transform 0.1s;
   margin-top: 1.5rem;
 }
 
-.btn:active { transform: scale(0.98); }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 .btn-primary {
   background: #6366f1;
   color: #fff;
 }
-.btn-primary:hover:not(:disabled) { opacity: 0.88; }
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
 
 .btn-danger {
   background: #ef4444;
   color: #fff;
 }
-.btn-danger:hover:not(:disabled) { opacity: 0.88; }
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.88;
+}
 
 /* ── Error / success messages ── */
 .message {
@@ -104,9 +117,19 @@ input:focus {
   margin-top: 1rem;
   display: none;
 }
-.message.show { display: block; }
-.message.error   { background: #450a0a; border: 1px solid #b91c1c; color: #fca5a5; }
-.message.success { background: #052e16; border: 1px solid #166534; color: #86efac; }
+.message.show {
+  display: block;
+}
+.message.error {
+  background: #450a0a;
+  border: 1px solid #b91c1c;
+  color: #fca5a5;
+}
+.message.success {
+  background: #052e16;
+  border: 1px solid #166534;
+  color: #86efac;
+}
 
 /* ── Link below the card ── */
 .card-footer {
@@ -120,12 +143,14 @@ input:focus {
   text-decoration: none;
   font-weight: 600;
 }
-.card-footer a:hover { text-decoration: underline; }
+.card-footer a:hover {
+  text-decoration: underline;
+}
 
 /* ── Dashboard specific ── */
 .dashboard {
   width: 100%;
-  max-width: 640px;
+  max-width: 860px;
   padding: 2rem 1rem;
 }
 
@@ -133,8 +158,8 @@ input:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #1e1e1e;
+  border: 1px solid #2e2e2e;
   border-radius: 12px;
   padding: 1.2rem 1.6rem;
   margin-bottom: 1.5rem;
@@ -153,8 +178,8 @@ input:focus {
 }
 
 .user-card {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #252525;
+  border: 1px solid #333333;
   border-radius: 12px;
   padding: 2rem 1.6rem;
 }
@@ -180,8 +205,8 @@ input:focus {
 
 .user-card .email-badge {
   display: inline-block;
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: #1a1a1a;
+  border: 1px solid #2e2e2e;
   border-radius: 999px;
   padding: 0.25rem 0.75rem;
   font-size: 0.82rem;
@@ -197,8 +222,8 @@ input:focus {
 }
 
 .info-box {
-  background: #0f172a;
-  border: 1px solid #1e293b;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
   border-radius: 8px;
   padding: 1rem;
 }
@@ -215,4 +240,144 @@ input:focus {
   font-size: 0.95rem;
   color: #e2e8f0;
   font-weight: 600;
+}
+
+/* ── Posts section ── */
+.posts-section {
+  margin-top: 1rem;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 1rem;
+}
+
+.post-form-card {
+  background: #2a2a2a;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.post-form-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 1.2rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.form-row .btn {
+  margin-top: 0;
+}
+
+.btn-cancel {
+  background: #334155;
+  color: #cbd5e1;
+}
+.btn-cancel:hover {
+  opacity: 0.88;
+}
+
+/* ── Post cards ── */
+.post-card {
+  background: #1e1e1e;
+  border: 1px solid #2e2e2e;
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.post-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.post-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #f1f5f9;
+}
+
+.post-age {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background: #2a2a2a;
+  border: 1px solid #383838;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.post-desc {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin-bottom: 0.85rem;
+}
+
+.post-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-small {
+  padding: 0.3rem 0.85rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-small:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-edit {
+  background: #1d4ed8;
+  color: #fff;
+}
+.btn-delete {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+.btn-edit:hover,
+.btn-delete:hover {
+  opacity: 0.8;
+}
+
+.posts-empty,
+.posts-loading {
+  color: #475569;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: #0a0a0a;
+  border: 1px solid #2e2e2e;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
 }

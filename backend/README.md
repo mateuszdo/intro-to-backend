@@ -46,3 +46,56 @@ POST -> create data for example register user
 PUT -> update whole
 PATCH -> update a part
 DELETE -> delete date for example user
+
+HTTP Status Codes
+
+200 -> OK (request succeeded)
+201 -> Created (new resource was created for example new user registered)
+400 -> Bad Request (something wrong with the data you sent for example missing fields)
+401 -> Unauthorized (not logged in)
+403 -> Forbidden (logged in but not allowed)
+404 -> Not Found (resource doesn't exist)
+500 -> Internal Server Error (something broke on the server side)
+
+AUTHENTICATION (register, login, logout)
+
+Flow:
+User sends email + password ->
+Server checks if user exists and password is correct ->
+Server creates a JWT token and sends it back ->
+Client stores the token (localStorage) and sends it with future requests
+
+1. in user.model.js add comparePassword method (uses bcrypt to compare plain password with hashed one stored in DB)
+2. add generateAuthToken method (uses jsonwebtoken to create a token - install bcrypt and jsonwebtoken)
+3. JWT_SECRET goes into .env - this is the secret key used to sign the token, never expose it
+4. in registerUser controller - hash the password before saving (bcrypt does this automatically if you add a pre-save hook in the model)
+5. in loginUser controller - find user by email, call comparePassword, if valid call generateAuthToken and return the token
+6. in logoutUser controller - for now just return success message (real logout needs middleware and token blacklisting)
+7. token expires after 7 days (set in generateAuthToken) - after that the user needs to login again
+
+CORS
+
+When your frontend (browser) calls your backend from a different origin (different port or domain) the browser blocks it by default - this is called CORS (Cross Origin Resource Sharing)
+Fix: install cors package, import it in app.js and add app.use(cors()) before your routes
+Without this your frontend will get "Failed to fetch" error even if the backend works fine
+
+POSTS (CRUD example)
+
+CRUD = Create Read Update Delete - the four basic operations you do with data
+
+1. create post.model.js with your schema fields and timestamps
+2. to link a post to a user set the author field type to Schema.Types.ObjectId and ref to "User" - this stores the user ID instead of a plain string
+3. create post.controller.js with four functions: createPost, getPosts, updatePost, deletePost
+4. in createPost take author from req.body (later from req.user._id when auth middleware is in place)
+5. in getPosts use Post.find().populate("author", "userName email") - populate swaps the stored ID for the actual user object so you get the name back instead of just an ID
+6. updatePost uses findByIdAndUpdate with the id from req.params.id and { new: true } option to return the updated document
+7. deletePost uses findByIdAndDelete with the id from req.params.id
+8. create post.route.js and wire up the four routes: POST /create, GET /, PATCH /update/:id, DELETE /delete/:id
+9. import postRouter in app.js and mount it at /api/posts
+
+WHAT IS NEXT (not built yet)
+
+Auth middleware - a function that runs before protected routes, reads the JWT token from the request header, verifies it and puts the user on req.user so controllers can use it
+Once that is in place you can remove author from req.body and use req.user._id instead - much more secure because the client can't fake who they are
+Protected routes - only logged in users can create, edit or delete posts
+Own posts only - filter getPosts by author so each user sees only their own posts
